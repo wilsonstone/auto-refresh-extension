@@ -38,9 +38,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   function getCurrentInterval() {
     const selected = document.querySelector('input[name="interval"]:checked');
     if (!selected || selected.value === 'custom') {
-      return parseInt(customSeconds.value) || 30;
+      const val = parseInt(customSeconds.value);
+      if (isNaN(val) || val < 1) return 1;
+      if (val > 3600) return 3600;
+      return val;
     }
-    return parseInt(selected.value) * 60; // minutes to seconds
+    return parseInt(selected.value) * 60;
   }
 
   // Check if custom is selected
